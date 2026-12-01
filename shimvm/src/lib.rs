@@ -72,8 +72,9 @@ impl Default for Config {
     }
 }
 
-/// Inputs for one aggregate proof. Each raw signature includes its public key and message. Each child proof
-/// includes its claims. A successful proof publishes all the claims covered by these inputs.
+/// Inputs for one proof in an aggregation tree. A leaf contains raw signatures with their public keys and messages.
+/// A merge contains one or more child proofs paired with their claims and can also contain raw signatures.
+/// For each signature scheme, the new proof covers every distinct (public key, message) pair from both sources.
 #[derive(Clone, Debug, Default)]
 pub struct Node {
     pub lean_xmss: Vec<(LeanXmssPublicKey, lean_xmss::Message, LeanXmssSignature)>,

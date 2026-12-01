@@ -6,7 +6,7 @@ Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPu
 
 ## Proving a batch
 
-To produce one aggregate proof, put all the leanXMSS signatures for that aggregate in a single `Node`, within the handle's leaf cap. The example submits that node at rate 2 and verifies the resulting proof against its claims.
+Each `Node` describes one proof in an aggregation tree. A leaf takes raw signatures. A merge takes one or more earlier proofs as children and can also take raw signatures. The example puts all its leanXMSS signatures in one leaf, proves it at rate 2 and verifies the proof against the returned claims.
 
 ```rust
 use shimvm::{Config, Node, Prover};
@@ -23,6 +23,27 @@ assert!(proof.verify(&claims));
 For several independent proofs, submit one node per aggregate in the same batch. For example, if each committee needs its own proof, put each committee's signatures in a separate node. All nodes use the same rate, and `prove` returns one result per node in input order.
 
 Check `prover.limits()` for the allowed rates and node sizes. A rate outside the configured range rejects the whole batch. An oversized or invalid node gets its own error, and the prover continues with the remaining nodes. For logging and metrics, `implementation()` reports the prover, CPU tier, CPU features and build versions.
+
+## Extending or merging proofs
+
+To add signatures to an earlier aggregate, pass its `(claims, proof)` pair as a child and put the new signatures in the same node. That pair is all the merge needs from the earlier aggregate. The earlier proof remains valid for its original claims.
+
+```rust
+// earlier has type (AggregateClaims, AggregateProof).
+let node = Node { lean_xmss: new_signatures, children: vec![earlier], ..Node::default() };
+let (claims, proof) = prover.prove(vec![node], rate).remove(0)?;
+assert!(proof.verify(&claims));
+```
+
+For each signature scheme, the new proof covers the union of the children's signature claims and those from the new signatures. Each distinct `(public key, message)` pair appears once. If children carry data-availability commitments, the parent publishes the first such commitment in child order.
+
+To combine existing proofs without adding signatures, put their `(claims, proof)` pairs in `children` and leave both signature vectors empty. Each parent needs its own children to be ready. Independent parents can share a batch.
+
+The handle's `fan_in` limits the number of children, and its `leaf_cap` counts only raw signatures submitted directly in the node. The rate passed to `prove` applies to the parent. Children proved at a rate within `limits().rates` are always accepted.
+
+When proving the parent, leanVM verifies each child against its supplied claims inside the recursive proof. To check a child received from elsewhere before spending time on a merge, call `child_proof.verify(&expected_claims)` yourself.
+
+The node gets `ProveError::InvalidChild` during merge preparation if a child's signature claim lists are not strictly sorted, its proof cannot be replayed, or its shape cannot be used for recursive verification. If a child passes those checks but fails verification during proving, its parent gets `ProveError::ProvingFailed`.
 
 ## Configuration
 
