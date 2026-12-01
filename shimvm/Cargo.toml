@@ -1,0 +1,23 @@
+[package]
+name = "shimvm"
+description = "A leanVM prover handle for aggregating signatures and child proofs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+shimvm_api = { path = "../api", version = "=0.1.0" }
+lean_vm = { git = "https://github.com/leanEthereum/leanVM", tag = "bindings-v0.19.2", features = ["experimental_prover"] }
+experimental_dispatch = { git = "https://github.com/leanEthereum/leanVM", tag = "bindings-v0.19.2" }
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+
+[dev-dependencies]
+toml = "0.9"
+
+[features]
+# The experimental prover once more per CPU tier, the fastest picked at run time. Only a release build with
+# leanVM's `scripts/tier-rustc` as `RUSTC_WRAPPER` compiles the tiers for their CPUs.
+cpu_tiers = ["lean_vm/cpu_tiers"]
