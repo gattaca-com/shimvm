@@ -6,22 +6,23 @@ Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPu
 
 ## Proving a batch
 
-Create a handle with a configuration and the CPU IDs the prover may use. `limits()` reports the rates and node sizes the handle accepts. The example submits one node and checks its proof against the returned claims.
+To produce one aggregate proof, put all the leanXMSS signatures for that aggregate in a single `Node`, within the handle's leaf cap. The example submits that node at rate 2 and verifies the resulting proof against its claims.
 
 ```rust
 use shimvm::{Config, Node, Prover};
 
-// The core set is the caller's choice; the prover runs one thread per core.
+// Choose which CPUs the prover may use. The pool uses one thread per CPU ID.
 let mut prover = Prover::new(Config::default(), &[2, 3, 4, 5])?;
-let rate = *prover.limits().rates.start();
+// The default configuration allows rates 1 and 2. Rate 2 takes longer to prove but produces a smaller proof.
+let rate = 2;
 let node = Node { lean_xmss: signatures, ..Node::default() };
-for result in prover.prove(vec![node], rate) {
-    let (claims, proof) = result?;
-    assert!(proof.verify(&claims));
-}
+let (claims, proof) = prover.prove(vec![node], rate).remove(0)?;
+assert!(proof.verify(&claims));
 ```
 
-`prove` takes one rate for the batch and returns one result per node, in input order. A rate outside the handle's configured range rejects the whole batch. An oversized or invalid node gets its own error, and the prover continues with the remaining nodes. For logging and metrics, `implementation()` reports the prover, CPU tier, CPU features and build versions.
+For several independent proofs, submit one node per aggregate in the same batch. For example, if each committee needs its own proof, put each committee's signatures in a separate node. All nodes use the same rate, and `prove` returns one result per node in input order.
+
+Check `prover.limits()` for the allowed rates and node sizes. A rate outside the configured range rejects the whole batch. An oversized or invalid node gets its own error, and the prover continues with the remaining nodes. For logging and metrics, `implementation()` reports the prover, CPU tier, CPU features and build versions.
 
 ## Configuration
 

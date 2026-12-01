@@ -14,7 +14,8 @@
 //!     prover: &mut Prover,
 //!     signatures: Vec<(lean_xmss::LeanXmssPublicKey, lean_xmss::Message, lean_xmss::LeanXmssSignature)>,
 //! ) -> Option<(AggregateClaims, AggregateProof)> {
-//!     let rate = *prover.limits().rates.start();
+//!     // The default configuration allows rates 1 and 2. Rate 2 takes longer to prove but produces a smaller proof.
+//!     let rate = 2;
 //!     let node = Node { lean_xmss: signatures, ..Node::default() };
 //!     prover.prove(vec![node], rate).pop()?.ok()
 //! }
