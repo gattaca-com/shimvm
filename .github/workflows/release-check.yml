@@ -1,0 +1,44 @@
+name: release check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  semver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install the pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ""
+
+      - name: Run the release script tests
+        run: python3 .github/scripts/test_release.py
+
+      - name: Validate the workspace version and release tags
+        id: release
+        run: python3 .github/scripts/release.py --github-output "$GITHUB_OUTPUT"
+
+      # cargo-semver-checks requires explicit package names for unpublished crates.
+      - name: Compare both crates with the previous release
+        if: steps.release.outputs.should_release == 'true' && steps.release.outputs.previous_tag != ''
+        uses: obi1kenobi/cargo-semver-checks-action@v2
+        with:
+          package: shimvm_api, shimvm
+          # Use the project toolchain already installed above.
+          rust-toolchain: manual
+          baseline-rev: ${{ steps.release.outputs.previous_tag }}
+          release-type: ${{ steps.release.outputs.release_type }}

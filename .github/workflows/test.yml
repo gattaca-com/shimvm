@@ -1,0 +1,64 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: ""
+  # Require Linux runners to exercise CPU affinity.
+  SHIMVM_TEST_REQUIRE_AFFINITY: "1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install the pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ""
+
+      # leanVM's compiler can overflow the stack in debug builds.
+      - name: Run workspace tests in release mode
+        run: cargo test --workspace --release --locked
+
+  # A portable baseline lets the test distinguish the selected tier from the baseline code.
+  tiered:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install the pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ""
+
+      - name: Install the compiler wrapper from the pinned leanVM checkout
+        run: |
+          manifest=$(cargo metadata --locked --format-version 1 |
+              grep -o '"manifest_path":"[^"]*/crates/lean_vm/Cargo.toml"' | head -n 1 | cut -d'"' -f4)
+          mkdir -p target
+          install -m 755 "${manifest%/crates/lean_vm/Cargo.toml}/scripts/tier-rustc" target/leanvm-tier-rustc
+
+      - name: Test runtime CPU tier selection
+        run: cargo test -p shimvm --features cpu_tiers --release --locked
+        env:
+          RUSTFLAGS: -C target-cpu=x86-64
+          RUSTC_WRAPPER: ${{ github.workspace }}/target/leanvm-tier-rustc
+          CARGO_TARGET_DIR: target/tiered
+          SHIMVM_TEST_EXPECT_TIERED: "1"

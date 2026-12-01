@@ -1,0 +1,56 @@
+name: release validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Cargo.toml
+      - api/Cargo.toml
+      - shimvm/Cargo.toml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install the pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rustflags: ""
+
+      - name: Run the release script tests
+        run: python3 .github/scripts/test_release.py
+
+      - name: Determine whether the workspace needs a release tag
+        id: release
+        run: python3 .github/scripts/release.py --github-output "$GITHUB_OUTPUT"
+
+      - name: Run workspace tests in release mode
+        if: steps.release.outputs.should_release == 'true'
+        run: cargo test --workspace --release --locked
+        env:
+          SHIMVM_TEST_REQUIRE_AFFINITY: "1"
+
+      - name: Compare both crates with the previous release
+        if: steps.release.outputs.should_release == 'true' && steps.release.outputs.previous_tag != ''
+        uses: obi1kenobi/cargo-semver-checks-action@v2
+        with:
+          package: shimvm_api, shimvm
+          # Use the project toolchain already installed above.
+          rust-toolchain: manual
+          baseline-rev: ${{ steps.release.outputs.previous_tag }}
+          release-type: ${{ steps.release.outputs.release_type }}

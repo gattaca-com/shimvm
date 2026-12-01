@@ -1,0 +1,75 @@
+# shimvm
+
+`shimvm` uses leanVM to combine leanXMSS signatures, leanSPHINCS signatures and earlier proofs into a single recursive proof. A batch can contain several independent nodes. Each successful node yields a proof covering its own inputs.
+
+Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`. The crate re-exports the types it uses for proof protocol version 1 from [leanVM at bindings-v0.19.2](https://github.com/leanEthereum/leanVM/tree/bindings-v0.19.2).
+
+## Proving a batch
+
+Create a handle with a configuration and the CPU IDs the prover may use. `limits()` reports the rates and node sizes the handle accepts. The example submits one node and checks its proof against the returned claims.
+
+```rust
+use shimvm::{Config, Node, Prover};
+
+// The core set is the caller's choice; the prover runs one thread per core.
+let mut prover = Prover::new(Config::default(), &[2, 3, 4, 5])?;
+let rate = *prover.limits().rates.start();
+let node = Node { lean_xmss: signatures, ..Node::default() };
+for result in prover.prove(vec![node], rate) {
+    let (claims, proof) = result?;
+    assert!(proof.verify(&claims));
+}
+```
+
+`prove` takes one rate for the batch and returns one result per node, in input order. A rate outside the handle's configured range rejects the whole batch. An oversized or invalid node gets its own error, and the prover continues with the remaining nodes. For logging and metrics, `implementation()` reports the prover, CPU tier, CPU features and build versions.
+
+## Configuration
+
+Deserialize `Config` from a table such as `[prover]` in TOML, or use `Config::default()`. All fields are optional. Unknown fields cause a deserialization error.
+
+| Field | Default | Meaning |
+|---|---|---|
+| `allowed_rates` | `[1, 2]` | Lowest and highest permitted `log_inv_rate`, inclusive. Both must be within `1..=4`. |
+| `leaf_cap` | No cap | Maximum number of raw leanXMSS and leanSPHINCS signatures combined per node. |
+| `fan_in` | `MAX_RECURSIONS` (16) | Maximum number of child proofs per node. |
+
+## Startup and CPU affinity
+
+leanVM fixes its pool size at startup. A process can claim one prover handle, and the claim lasts even after the handle drops. Tests in the same binary that need a prover should share one, for example through a static mutex. Call `prove` from one thread at a time (`&mut self`). Calling it from a task in the prover's own pool can panic on nested dispatch.
+
+`Prover::new` validates the configuration, the requested cores and any nonempty `LEANVM_TIER` override before claiming the handle. If validation fails, correct the setting and retry. Once the pool starts, the prover warms up by proving and verifying a leaf and a merge over that leaf at the highest allowed rate. A panic during pool setup or a failed warm-up requires a process restart.
+
+On Linux, the handle sets the calling thread's CPU mask during setup so pool workers inherit the requested cores. If the kernel refuses or narrows the mask, setup fails before the handle is claimed. The handle requests the same mask during proving. If that fails, it logs a warning once per handle and continues. On leaving either call, the guard attempts to restore the thread's saved mask, even during unwinding. A failed or narrowed restore produces a warning. On other platforms, the handle leaves CPU placement to the operating system.
+
+## Building with CPU tiers
+
+The `cpu_tiers` feature lets one binary include leanVM code tuned for different instruction sets, including AVX2 and AVX-512 on x86-64 or AES and SHA3 on arm64. By default leanVM selects the fastest tier available to the host and build. Set `LEANVM_TIER` to select a specific available tier.
+
+Use leanVM's `scripts/tier-rustc` as Cargo's `RUSTC_WRAPPER` for a tiered release build. This x86-64 example finds the wrapper in Cargo's leanVM checkout and builds with a portable baseline.
+
+```sh
+manifest=$(cargo metadata --locked --format-version 1 |
+    grep -o '"manifest_path":"[^"]*/crates/lean_vm/Cargo.toml"' | head -n 1 | cut -d'"' -f4)
+mkdir -p target
+install -m 755 "${manifest%/crates/lean_vm/Cargo.toml}/scripts/tier-rustc" target/leanvm-tier-rustc
+RUSTFLAGS="-C target-cpu=x86-64" RUSTC_WRAPPER=$PWD/target/leanvm-tier-rustc \
+    cargo build --release --locked --features shimvm/cpu_tiers
+```
+
+leanVM's `scripts/check-tiers` inspects the compiled instructions for evidence of tier-specific code.
+
+## Development
+
+Run `cargo test --workspace --release`. leanVM's compiler can overflow the stack in a debug build. The integration test uses one handle throughout. Its affinity checks need Linux and at least two allowed CPUs. CI sets `SHIMVM_TEST_REQUIRE_AFFINITY=1` to require Linux and two allowed CPUs.
+
+The warm-up signatures in `shimvm/src/warm_up.bin` come from fixed test seeds. After changing the fixture inputs, regenerate the file with `cargo test --release -p shimvm --lib write_warm_up_fixture -- --ignored`.
+
+## Releases
+
+On `main`, update the workspace version in the root `Cargo.toml` and the exact `shimvm_api` requirement in `shimvm/Cargo.toml`. Refresh `Cargo.lock` with `cargo update -w` and commit the changes.
+
+Once your clean local `main` matches the chosen remote's `main`, run `python3 .github/scripts/release.py --push-tag --remote <remote>`. The remote defaults to `origin`. The script checks the locked dependency graph and release version before creating and pushing the annotated `vMAJOR.MINOR.PATCH` tag.
+
+## Licence
+
+Gattaca licenses shimvm under the [MIT licence](LICENSE).
