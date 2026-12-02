@@ -253,11 +253,11 @@ def prepare_local_tag(remote: str = "origin") -> dict[str, str]:
 
 
 def create_and_push_tag(plan: dict[str, str], remote: str = "origin") -> None:
-    """Push an annotated release tag. If the push fails, try to remove the local tag."""
+    """Push a signed, annotated release tag. If the push fails, try to remove the local tag."""
     tag = plan["tag"]
     tag_created = False
     try:
-        run_git("tag", "--annotate", tag, "--message", f"Release {tag}")
+        run_git("tag", "--sign", tag, "--message", f"Release {tag}")
         tag_created = True
         run_git("push", remote, f"refs/tags/{tag}")
     except ReleaseError:
@@ -306,7 +306,7 @@ def main() -> int:
     if args.github_output is not None:
         write_github_output(args.github_output, plan)
     if args.push_tag:
-        print(f"Created and pushed annotated tag {plan['tag']}")
+        print(f"Created and pushed signed tag {plan['tag']}")
     return 0
 
 

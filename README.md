@@ -90,7 +90,7 @@ The warm-up signatures in `shimvm/src/warm_up.bin` come from fixed test seeds. A
 
 On `main`, update the workspace version in the root `Cargo.toml` and the exact `shimvm_api` requirement in `shimvm/Cargo.toml`. Refresh `Cargo.lock` with `cargo update -w` and commit the changes.
 
-Once your clean local `main` matches the chosen remote's `main`, run `python3 .github/scripts/release.py --push-tag --remote <remote>`. The remote defaults to `origin`. The script checks the locked dependency graph and release version before creating and pushing the annotated `vMAJOR.MINOR.PATCH` tag.
+Once your clean local `main` matches the chosen remote's `main`, run `python3 .github/scripts/release.py --push-tag --remote <remote>`. The remote defaults to `origin`. The script checks the locked dependency graph and release version before creating and pushing the `vMAJOR.MINOR.PATCH` tag. The tag is annotated and signed with your git signing key, so a release needs one configured. Check a release with `git verify-tag vMAJOR.MINOR.PATCH`.
 
 ## Licence
 
