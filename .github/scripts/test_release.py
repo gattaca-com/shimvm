@@ -353,7 +353,7 @@ class LocalTagTests(unittest.TestCase):
         ):
             release.prepare_local_tag()
 
-    def test_create_and_push_tag_creates_an_annotated_tag(self) -> None:
+    def test_create_and_push_tag_creates_a_signed_tag(self) -> None:
         with mock.patch.object(release, "run", return_value=self.result()) as run:
             release.create_and_push_tag(
                 {"should_release": "true", "version": "0.2.0", "tag": "v0.2.0"}
@@ -365,7 +365,7 @@ class LocalTagTests(unittest.TestCase):
                 mock.call(
                     "git",
                     "tag",
-                    "--annotate",
+                    "--sign",
                     "v0.2.0",
                     "--message",
                     "Release v0.2.0",
