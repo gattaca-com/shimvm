@@ -44,8 +44,8 @@ mod warm_up;
 
 const _: () = assert!(shimvm_api::PROTOCOL_VERSION == lean_vm::PROTOCOL_VERSION);
 
-/// Abbreviated commit ID for leanVM's `bindings-v0.19.2` tag.
-const LEANVM: &str = "17cb5cc6b";
+/// Abbreviated commit ID for the `bindings-v0.19.2-gattaca.1` tag of leanVM.
+const LEANVM: &str = "344182184";
 
 /// Use `Config::default()` or deserialize the prover settings from a table. Omitted fields take their defaults, and
 /// unknown fields cause a deserialization error.
