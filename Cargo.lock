@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "aggregation"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "claims",
  "fiat_shamir_prover",
@@ -25,7 +25,7 @@ dependencies = [
 [[package]]
 name = "claims"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "lean_sphincs",
  "lean_xmss",
@@ -40,7 +40,7 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 [[package]]
 name = "experimental_dispatch"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_lean_vm_core",
  "experimental_lean_vm_core_armaes",
@@ -57,7 +57,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs",
@@ -70,7 +70,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_armaes"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_armaes",
@@ -83,7 +83,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_armsha3"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_armsha3",
@@ -96,7 +96,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_x86avx2"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_x86avx2",
@@ -109,7 +109,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_x86v3clmul"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_x86v3clmul",
@@ -122,7 +122,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_x86v3gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_x86v3gfni",
@@ -135,7 +135,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_x86v4"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_x86v4",
@@ -148,7 +148,7 @@ dependencies = [
 [[package]]
 name = "experimental_keccak_gkr_x86v4gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_pcs_x86v4gfni",
@@ -161,7 +161,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr",
  "experimental_parallel",
@@ -176,7 +176,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_armaes"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_armaes",
  "experimental_parallel",
@@ -191,7 +191,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_armsha3"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_armsha3",
  "experimental_parallel",
@@ -206,7 +206,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_x86avx2"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_x86avx2",
  "experimental_parallel",
@@ -221,7 +221,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_x86v3clmul"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_x86v3clmul",
  "experimental_parallel",
@@ -236,7 +236,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_x86v3gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_x86v3gfni",
  "experimental_parallel",
@@ -251,7 +251,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_x86v4"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_x86v4",
  "experimental_parallel",
@@ -266,7 +266,7 @@ dependencies = [
 [[package]]
 name = "experimental_lean_vm_core_x86v4gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_keccak_gkr_x86v4gfni",
  "experimental_parallel",
@@ -281,7 +281,7 @@ dependencies = [
 [[package]]
 name = "experimental_parallel"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "libc",
 ]
@@ -289,7 +289,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives",
@@ -301,7 +301,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_armaes"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_armaes",
@@ -313,7 +313,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_armsha3"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_armsha3",
@@ -325,7 +325,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_x86avx2"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_x86avx2",
@@ -337,7 +337,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_x86v3clmul"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_x86v3clmul",
@@ -349,7 +349,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_x86v3gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_x86v3gfni",
@@ -361,7 +361,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_x86v4"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_x86v4",
@@ -373,7 +373,7 @@ dependencies = [
 [[package]]
 name = "experimental_pcs_x86v4gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "experimental_primitives_x86v4gfni",
@@ -385,7 +385,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover",
@@ -395,7 +395,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_armaes"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_armaes",
@@ -405,7 +405,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_armsha3"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_armsha3",
@@ -415,7 +415,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_x86avx2"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_x86avx2",
@@ -425,7 +425,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_x86v3clmul"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_x86v3clmul",
@@ -435,7 +435,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_x86v3gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_x86v3gfni",
@@ -445,7 +445,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_x86v4"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_x86v4",
@@ -455,7 +455,7 @@ dependencies = [
 [[package]]
 name = "experimental_primitives_x86v4gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "experimental_parallel",
  "fiat_shamir_prover_x86v4gfni",
@@ -465,7 +465,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256",
  "verifier",
@@ -474,7 +474,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_armaes"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_armaes",
  "verifier",
@@ -483,7 +483,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_armsha3"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_armsha3",
  "verifier",
@@ -492,7 +492,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_x86avx2"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_x86avx2",
  "verifier",
@@ -501,7 +501,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_x86v3clmul"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_x86v3clmul",
  "verifier",
@@ -510,7 +510,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_x86v3gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_x86v3gfni",
  "verifier",
@@ -519,7 +519,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_x86v4"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_x86v4",
  "verifier",
@@ -528,7 +528,7 @@ dependencies = [
 [[package]]
 name = "fiat_shamir_prover_x86v4gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256_x86v4gfni",
  "verifier",
@@ -553,7 +553,7 @@ dependencies = [
 [[package]]
 name = "isa"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "verifier",
 ]
@@ -561,47 +561,47 @@ dependencies = [
 [[package]]
 name = "keccak256"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_armaes"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_armsha3"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_x86avx2"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_x86v3clmul"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_x86v3gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_x86v4"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "keccak256_x86v4gfni"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "lean_da"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256",
  "stable_pcs",
@@ -613,7 +613,7 @@ dependencies = [
 [[package]]
 name = "lean_sphincs"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256",
 ]
@@ -621,7 +621,7 @@ dependencies = [
 [[package]]
 name = "lean_vm"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "aggregation",
  "claims",
@@ -638,7 +638,7 @@ dependencies = [
 [[package]]
 name = "lean_vrf"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256",
 ]
@@ -646,7 +646,7 @@ dependencies = [
 [[package]]
 name = "lean_xmss"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "keccak256",
 ]
@@ -728,7 +728,7 @@ dependencies = [
 
 [[package]]
 name = "shimvm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "experimental_dispatch",
  "lean_vm",
@@ -740,7 +740,7 @@ dependencies = [
 
 [[package]]
 name = "shimvm_api"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libc",
  "tracing",
@@ -749,7 +749,7 @@ dependencies = [
 [[package]]
 name = "stable_keccak_gkr"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "fiat_shamir_prover",
  "stable_parallel",
@@ -762,7 +762,7 @@ dependencies = [
 [[package]]
 name = "stable_lean_vm_core"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "fiat_shamir_prover",
  "isa",
@@ -777,12 +777,12 @@ dependencies = [
 [[package]]
 name = "stable_parallel"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "stable_pcs"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "fiat_shamir_prover",
  "stable_parallel",
@@ -794,7 +794,7 @@ dependencies = [
 [[package]]
 name = "stable_primitives"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "fiat_shamir_prover",
  "isa",
@@ -903,7 +903,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 [[package]]
 name = "verifier"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 
 [[package]]
 name = "winnow"
@@ -920,7 +920,7 @@ checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 [[package]]
 name = "zkdsl_compiler"
 version = "0.1.0"
-source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.1#3441821847965dae5a551508cc8c98255d566ea9"
+source = "git+https://github.com/gattaca-com/leanVM?tag=bindings-v0.19.2-gattaca.2#b51748eb97fd5509cb60d492223f5973b1b150e3"
 dependencies = [
  "isa",
  "keccak256",

@@ -2,7 +2,7 @@
 
 `shimvm` uses leanVM to combine leanXMSS signatures, leanSPHINCS signatures and earlier proofs into a single recursive proof. A batch can contain several independent nodes. Each successful node yields a proof covering its own inputs.
 
-Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`. The crate re-exports the types it uses for proof protocol version 1 from [leanVM at bindings-v0.19.2-gattaca.1](https://github.com/gattaca-com/leanVM/tree/bindings-v0.19.2-gattaca.1). That tag is leanVM's `bindings-v0.19.2` with faster CPU key generation and signing and five prover fixes from leanVM's main branch, and gives the same keys, signatures and proofs as `bindings-v0.19.2`. The re-exported `key_gen` and `sign` of both schemes run on the prover's pool once it has started and while it is idle, and on the calling thread otherwise.
+Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`. The crate re-exports the types it uses for proof protocol version 1 from [leanVM at bindings-v0.19.2-gattaca.2](https://github.com/gattaca-com/leanVM/tree/bindings-v0.19.2-gattaca.2). That tag is leanVM's `bindings-v0.19.2` with faster CPU key generation and signing and fixes from leanVM's main branch, and gives the same keys, signatures and proofs as `bindings-v0.19.2`. The re-exported `key_gen` and `sign` of both schemes run on the prover's pool once it has started and while it is idle, and on the calling thread otherwise.
 
 ## Proving a batch
 
@@ -54,6 +54,7 @@ Deserialize `Config` from a table such as `[prover]` in TOML, or use `Config::de
 | `allowed_rates` | `[1, 2]` | Lowest and highest permitted `log_inv_rate`, inclusive. Both must be within `1..=4`. |
 | `leaf_cap` | No cap | Maximum number of raw leanXMSS and leanSPHINCS signatures combined per node. |
 | `fan_in` | `MAX_RECURSIONS` (16) | Maximum number of child proofs per node. |
+| `low_memory` | `true` | Keep a proof's first codeword only up to 1 GiB and rebuild the rows of a larger one when read. `false` keeps it up to 4 GiB: faster for large proofs, with a higher peak. leanVM ignores it on Apple silicon. |
 
 ## Startup and CPU affinity
 
