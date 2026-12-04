@@ -44,8 +44,8 @@ mod warm_up;
 
 const _: () = assert!(shimvm_api::PROTOCOL_VERSION == lean_vm::PROTOCOL_VERSION);
 
-/// Abbreviated commit ID for the `bindings-v0.19.2-gattaca.1` tag of leanVM.
-const LEANVM: &str = "344182184";
+/// Abbreviated commit ID for the `bindings-v0.19.2-gattaca.2` tag of leanVM.
+const LEANVM: &str = "b51748eb9";
 
 /// Use `Config::default()` or deserialize the prover settings from a table. Omitted fields take their defaults, and
 /// unknown fields cause a deserialization error.
@@ -54,12 +54,15 @@ const LEANVM: &str = "344182184";
 ///   [`MAX_LOG_INV_RATE`]. The default is `[1, 2]`.
 /// - `leaf_cap` limits the total number of raw signatures per node. By default there is no cap.
 /// - `fan_in` limits the number of child proofs per node. It defaults to [`MAX_RECURSIONS`].
+/// - `low_memory` keeps a proof's first codeword only up to 1 GiB, rebuilding the rows of a larger one when read.
+///   `false` keeps it up to 4 GiB, which proves large nodes faster with a higher peak. The default is `true`.
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Config {
     allowed_rates: [usize; 2],
     leaf_cap: Option<usize>,
     fan_in: usize,
+    low_memory: bool,
 }
 
 impl Default for Config {
@@ -68,6 +71,7 @@ impl Default for Config {
             allowed_rates: [1, 2],
             leaf_cap: None,
             fan_in: MAX_RECURSIONS,
+            low_memory: true,
         }
     }
 }
@@ -119,6 +123,7 @@ impl Prover {
         __private::claim()?;
         // Keep the mask in place through setup so all pool workers inherit it when they start.
         lean_vm::setup(cores.len());
+        lean_vm::set_low_memory(config.low_memory);
         warm_up::run(*limits.rates.end())?;
         let implementation = __private::implementation(
             "experimental",

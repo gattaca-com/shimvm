@@ -8,19 +8,30 @@ fn empty_config_is_the_default() {
     assert_eq!(config.allowed_rates, [1, 2]);
     assert_eq!(config.leaf_cap, None);
     assert_eq!(config.fan_in, MAX_RECURSIONS);
+    assert!(
+        config.low_memory,
+        "an omitted low_memory keeps leanVM 0.19.2's 1 GiB codeword limit"
+    );
     let default = Config::default();
     assert_eq!(
-        (default.allowed_rates, default.leaf_cap, default.fan_in),
-        (config.allowed_rates, config.leaf_cap, config.fan_in)
+        (
+            default.allowed_rates,
+            default.leaf_cap,
+            default.fan_in,
+            default.low_memory
+        ),
+        (config.allowed_rates, config.leaf_cap, config.fan_in, config.low_memory)
     );
 }
 
 #[test]
 fn full_config_is_read() {
-    let config: Config = toml::from_str("allowed_rates = [2, 3]\nleaf_cap = 700\nfan_in = 8\n").unwrap();
+    let config: Config =
+        toml::from_str("allowed_rates = [2, 3]\nleaf_cap = 700\nfan_in = 8\nlow_memory = false\n").unwrap();
     assert_eq!(config.allowed_rates, [2, 3]);
     assert_eq!(config.leaf_cap, Some(700));
     assert_eq!(config.fan_in, 8);
+    assert!(!config.low_memory);
 }
 
 #[test]
