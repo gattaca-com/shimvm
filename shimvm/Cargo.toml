@@ -8,9 +8,9 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-shimvm_api = { path = "../api", version = "=0.1.1" }
-lean_vm = { git = "https://github.com/gattaca-com/leanVM", tag = "bindings-v0.19.2-gattaca.2", features = ["experimental_prover"] }
-experimental_dispatch = { git = "https://github.com/gattaca-com/leanVM", tag = "bindings-v0.19.2-gattaca.2" }
+shimvm_api = { path = "../api", version = "=0.1.2" }
+lean_vm = { git = "https://github.com/gattaca-com/leanVM", tag = "bindings-v0.19.2-gattaca.3", features = ["experimental_prover"] }
+experimental_dispatch = { git = "https://github.com/gattaca-com/leanVM", tag = "bindings-v0.19.2-gattaca.3" }
 serde = { version = "1", features = ["derive"] }
 tracing = "0.1"
 
