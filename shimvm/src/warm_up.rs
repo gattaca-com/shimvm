@@ -60,18 +60,21 @@ fn prove(
 pub(crate) mod fixture {
     use super::{lean_sphincs, lean_xmss};
 
-    const LEAN_XMSS_SEED: [u8; 32] = *b"shimvm warm-up leanXMSS key seed";
-    /// These leaves share a bottom tree, so signing the second message can reuse it.
-    const LEAN_XMSS_LEAVES: [u32; 2] = [0, 1];
-    const LEAN_XMSS_MESSAGES: [[u8; 32]; 2] = [[1; 32], [2; 32]];
-    const LEAN_SPHINCS_SEED: [u8; 32] = *b"shimvm warm-up leanSPHINCS seed!";
-    const LEAN_SPHINCS_MESSAGE: [u8; 32] = [3; 32];
+    const LEAN_XMSS_SEED: lean_xmss::SecretKey = *b"shimvm warm-up leanXMSS key seed";
+    /// The key covers only the leaves it signs, so building it hashes two one-time keys rather than the whole tree.
+    /// The range also fixes the public key.
+    const LEAN_XMSS_LEAVES: std::ops::RangeInclusive<lean_xmss::LeafIndex> = 0..=1;
+    const LEAN_XMSS_MESSAGES: [lean_xmss::Message; 2] = [[1; lean_xmss::MESSAGE_LEN], [2; lean_xmss::MESSAGE_LEN]];
+    const LEAN_SPHINCS_SEED: lean_sphincs::SecretKey = *b"shimvm warm-up leanSPHINCS seed!";
+    const LEAN_SPHINCS_MESSAGE: lean_sphincs::Message = [3; lean_sphincs::MESSAGE_LEN];
 
-    /// Both signature schemes are deterministic, so the same seeds and messages reproduce the embedded bytes.
+    /// Both signature schemes are deterministic, so the same seeds, leaf range and messages reproduce the embedded
+    /// bytes.
     pub(crate) fn regenerate() -> Vec<u8> {
         let mut out = Vec::new();
-        let (secret_key, public_key) = lean_xmss::key_gen(&LEAN_XMSS_SEED);
-        for (leaf, message) in LEAN_XMSS_LEAVES.into_iter().zip(LEAN_XMSS_MESSAGES) {
+        let secret_key = lean_xmss::LeanXmssExpandedSecretKey::pruned(&LEAN_XMSS_SEED, LEAN_XMSS_LEAVES).unwrap();
+        let public_key = secret_key.public_key();
+        for (leaf, message) in LEAN_XMSS_LEAVES.zip(LEAN_XMSS_MESSAGES) {
             out.extend(public_key.to_bytes());
             out.extend(message);
             out.extend(lean_xmss::sign(&secret_key, &message, leaf).to_bytes());

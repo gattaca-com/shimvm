@@ -2,7 +2,7 @@
 
 `shimvm` uses leanVM to combine leanXMSS signatures, leanSPHINCS signatures and earlier proofs into a single recursive proof. A batch can contain several independent nodes. Each successful node yields a proof covering its own inputs.
 
-Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`. The crate re-exports the types it uses for proof protocol version 1 from [leanVM at bindings-v0.19.2-gattaca.3](https://github.com/gattaca-com/leanVM/tree/bindings-v0.19.2-gattaca.3). That tag is leanVM's `bindings-v0.19.2` with faster CPU key generation and signing and fixes from leanVM's main branch, and gives the same keys, signatures and proofs as `bindings-v0.19.2`. The re-exported `key_gen` and `sign` of both schemes run on the prover's pool once it has started and while it is idle, and on the calling thread otherwise.
+Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`. The crate re-exports the types it uses for proof protocol version 9 from [leanVM at bindings-v0.24.0-beta.1](https://github.com/leanEthereum/leanVM/tree/bindings-v0.24.0-beta.1). The re-exported `key_gen` and `sign` of both schemes run on the calling thread. leanXMSS `key_gen` hashes all 2^32 one-time keys on one thread and cannot be interrupted. Save its result with `LeanXmssExpandedSecretKey::cache_to_bytes` and reload it with `from_cache_bytes`. `LeanXmssExpandedSecretKey::pruned` builds a key over a range of leaves only, for tests and custom setups. Its public key depends on the range and differs from the full key's, and `sign` panics on a leaf outside the range. A leanSPHINCS key accepts at most `lean_sphincs::SIGNATURE_LIMIT` signing requests.
 
 ## Proving a batch
 
@@ -43,7 +43,7 @@ The handle's `fan_in` limits the number of children, and its `leaf_cap` counts o
 
 When proving the parent, leanVM verifies each child against its supplied claims inside the recursive proof. To check a child received from elsewhere before spending time on a merge, call `child_proof.verify(&expected_claims)` yourself.
 
-The node gets `ProveError::InvalidChild` during merge preparation if a child's signature claim lists are not strictly sorted, its proof cannot be replayed, or its shape cannot be used for recursive verification. If a child passes those checks but fails verification during proving, its parent gets `ProveError::ProvingFailed`.
+The node gets `ProveError::InvalidChild` during merge preparation if a child's signature claim lists are not strictly sorted, its proof carries a deferred value that does not match the value recomputed from its point, its proof cannot be replayed, or its shape cannot be used for recursive verification. If a child passes those checks but fails verification during proving, its parent gets `ProveError::ProvingFailed`.
 
 ## Configuration
 
