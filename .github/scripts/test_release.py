@@ -19,13 +19,47 @@ SPEC.loader.exec_module(release)
 
 
 class VersionTests(unittest.TestCase):
-    def test_accepts_stable_semver(self) -> None:
-        self.assertEqual(str(release.Version.parse("12.34.56")), "12.34.56")
+    def test_accepts_semver_and_prints_it_back(self) -> None:
+        # The printed version must match Cargo metadata and the version in the Git tag.
+        for value in ("12.34.56", "0.2.0-beta.1", "1.0.0-rc.1", "1.0.0-x-y.0.7a", "1.0.0-0.3.7"):
+            with self.subTest(value=value):
+                self.assertEqual(str(release.Version.parse(value)), value)
 
-    def test_rejects_prerelease_and_leading_zero(self) -> None:
-        for value in ("1.2", "1.2.3-alpha", "01.2.3"):
+    def test_rejects_malformed_versions(self) -> None:
+        for value in (
+            "1.2",
+            "01.2.3",
+            "1.2.3-",
+            "1.2.3-beta..1",
+            "1.2.3-beta.01",
+            "1.2.3-beta_1",
+            "1.2.3-\u0661",
+            "\uff11.2.3",
+            "1.2.3+build.1",
+            "1.2.3-beta.1+build.1",
+        ):
             with self.subTest(value=value), self.assertRaises(release.ReleaseError):
                 release.Version.parse(value)
+
+    def test_orders_by_semver_precedence(self) -> None:
+        ordered = [
+            "0.9.9",
+            "1.0.0-alpha",
+            "1.0.0-alpha.1",
+            "1.0.0-alpha.beta",
+            "1.0.0-beta",
+            "1.0.0-beta.2",
+            "1.0.0-beta.11",
+            "1.0.0-rc.1",
+            "1.0.0",
+            "1.0.1-alpha",
+        ]
+        versions = [release.Version.parse(value) for value in ordered]
+        self.assertEqual(sorted(reversed(versions)), versions)
+        for lower, higher in zip(versions, versions[1:]):
+            with self.subTest(lower=str(lower), higher=str(higher)):
+                self.assertTrue(lower < higher and higher > lower and lower <= higher and higher >= lower)
+                self.assertNotEqual(lower, higher)
 
     def test_classifies_canonical_bumps(self) -> None:
         cases = {
@@ -33,6 +67,8 @@ class VersionTests(unittest.TestCase):
             ("1.2.3", "1.3.0"): "minor",
             ("1.2.3", "2.0.0"): "major",
             ("0.1.9", "0.2.0"): "minor",
+            ("0.1.2", "0.2.0-beta.1"): "minor",
+            ("1.2.3", "2.0.0-rc.1"): "major",
         }
         for (old, new), expected in cases.items():
             with self.subTest(old=old, new=new):
@@ -44,7 +80,14 @@ class VersionTests(unittest.TestCase):
                 )
 
     def test_rejects_noncanonical_bumps(self) -> None:
-        for old, new in (("1.2.3", "1.2.3"), ("1.2.3", "1.3.1"), ("1.2.3", "2.1.0")):
+        for old, new in (
+            ("1.2.3", "1.2.3"),
+            ("1.2.3", "1.3.1"),
+            ("1.2.3", "2.1.0"),
+            ("1.2.3", "1.2.3-rc.1"),
+            ("1.2.3", "1.2.2-rc.1"),
+            ("0.1.2", "0.2.1-beta.1"),
+        ):
             with self.subTest(old=old, new=new), self.assertRaises(release.ReleaseError):
                 release.classify_bump(release.Version.parse(old), release.Version.parse(new))
 
@@ -151,20 +194,17 @@ publish = false
 
 
 class GitReleaseTests(unittest.TestCase):
-    def test_release_tags_returns_only_stable_version_tags(self) -> None:
+    def test_release_tags_returns_version_tags_in_precedence_order(self) -> None:
         result = subprocess.CompletedProcess(
             args=[],
             returncode=0,
-            stdout="v2.0.0\nv0.2.0\nv1.0.0-rc.1\nnot-a-release\n",
+            stdout="v2.0.0\nv0.2.0\nv1.0.0-rc.1\nv1.0.0-beta.11\nv1.0.0-beta.2\nnot-a-release\nv1.0.0+build\n",
             stderr="",
         )
         with mock.patch.object(release, "run", return_value=result):
             self.assertEqual(
-                release.release_tags(),
-                [
-                    (release.Version.parse("0.2.0"), "v0.2.0"),
-                    (release.Version.parse("2.0.0"), "v2.0.0"),
-                ],
+                [tag for _, tag in release.release_tags()],
+                ["v0.2.0", "v1.0.0-beta.2", "v1.0.0-beta.11", "v1.0.0-rc.1", "v2.0.0"],
             )
 
     def test_ancestor_check_rejects_unrelated_tag(self) -> None:
@@ -223,6 +263,81 @@ class GitReleaseTests(unittest.TestCase):
         self.assertEqual(plan["previous_tag"], "v0.1.0")
         self.assertEqual(plan["bump"], "patch")
         self.assertEqual(plan["release_type"], "patch")
+
+    def test_plan_skips_an_already_released_prerelease(self) -> None:
+        stable = release.Version.parse("0.1.2")
+        current = release.Version.parse("0.2.0-beta.1")
+        with (
+            mock.patch.object(release, "workspace_version", return_value=current),
+            mock.patch.object(release, "validate_workspace"),
+            mock.patch.object(
+                release,
+                "release_tags",
+                return_value=[(stable, "v0.1.2"), (current, "v0.2.0-beta.1")],
+            ),
+            mock.patch.object(release, "assert_tag_is_ancestor"),
+        ):
+            plan = release.plan_release()
+
+        self.assertEqual(plan["should_release"], "false")
+        self.assertEqual(plan["tag"], "v0.2.0-beta.1")
+
+    @staticmethod
+    def plan(current: str, *tags: str) -> dict[str, str]:
+        versions = sorted((release.Version.parse(tag.removeprefix("v")), tag) for tag in tags)
+        with (
+            mock.patch.object(release, "workspace_version", return_value=release.Version.parse(current)),
+            mock.patch.object(release, "validate_workspace"),
+            mock.patch.object(release, "release_tags", return_value=versions),
+            mock.patch.object(release, "assert_tag_is_ancestor"),
+        ):
+            return release.plan_release()
+
+    def test_plan_starts_a_prerelease_from_the_latest_release(self) -> None:
+        plan = self.plan("0.2.0-beta.1", "v0.1.0", "v0.1.1", "v0.1.2")
+        self.assertEqual(plan["should_release"], "true")
+        self.assertEqual(plan["tag"], "v0.2.0-beta.1")
+        self.assertEqual(
+            (plan["previous_tag"], plan["bump"], plan["release_type"]), ("v0.1.2", "minor", "major")
+        )
+
+    def test_plan_steps_between_prereleases_of_one_version(self) -> None:
+        plan = self.plan("0.2.0-rc.1", "v0.1.2", "v0.2.0-beta.1")
+        self.assertEqual(
+            (plan["previous_tag"], plan["bump"], plan["release_type"]),
+            ("v0.2.0-beta.1", "prerelease", "major"),
+        )
+
+    def test_plan_checks_a_release_against_the_latest_release_before_its_prereleases(self) -> None:
+        cases = {
+            ("1.1.0", "v1.0.0", "v1.1.0-beta.1", "v1.1.0-rc.1"): ("v1.0.0", "minor", "minor"),
+            ("1.0.1", "v1.0.0", "v1.0.1-rc.1"): ("v1.0.0", "patch", "patch"),
+            ("0.2.0", "v0.1.2", "v0.2.0-beta.1"): ("v0.1.2", "minor", "major"),
+        }
+        for (current, *tags), expected in cases.items():
+            with self.subTest(current=current, tags=tags):
+                plan = self.plan(current, *tags)
+                self.assertEqual((plan["previous_tag"], plan["bump"], plan["release_type"]), expected)
+
+    def test_plan_measures_a_new_version_from_the_latest_release(self) -> None:
+        plan = self.plan("0.3.0-beta.1", "v0.1.2", "v0.2.0-beta.1")
+        self.assertEqual(
+            (plan["previous_tag"], plan["bump"], plan["release_type"]), ("v0.1.2", "minor", "major")
+        )
+        for current in ("0.2.1", "0.2.1-rc.1"):
+            with (
+                self.subTest(current=current),
+                self.assertRaisesRegex(release.ReleaseError, "not a canonical"),
+            ):
+                self.plan(current, "v0.1.2", "v0.2.0-beta.1")
+
+    def test_plan_rejects_a_version_below_the_latest_prerelease(self) -> None:
+        with self.assertRaisesRegex(release.ReleaseError, "must be greater"):
+            self.plan("0.2.0-beta.5", "v0.1.2", "v0.2.0-rc.1")
+
+    def test_plan_without_a_release_starts_from_nothing(self) -> None:
+        plan = self.plan("1.0.0", "v1.0.0-rc.1")
+        self.assertEqual((plan["previous_tag"], plan["bump"], plan["release_type"]), ("", "initial", "major"))
 
     def test_plan_rejects_a_version_older_than_latest_tag(self) -> None:
         current = release.Version.parse("0.1.0")

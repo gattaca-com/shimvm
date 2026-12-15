@@ -10,7 +10,7 @@ fn empty_config_is_the_default() {
     assert_eq!(config.fan_in, MAX_RECURSIONS);
     assert!(
         config.low_memory,
-        "an omitted low_memory keeps leanVM 0.19.2's 1 GiB codeword limit"
+        "an omitted low_memory keeps the 1 GiB codeword limit"
     );
     let default = Config::default();
     assert_eq!(

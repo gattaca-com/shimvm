@@ -6,7 +6,7 @@ use std::ops::RangeInclusive;
 mod affinity;
 
 /// The proof protocol version that `shimvm` checks against leanVM at compile time.
-pub const PROTOCOL_VERSION: u32 = 1;
+pub const PROTOCOL_VERSION: u32 = 9;
 
 /// The rates and node sizes a prover handle accepts.
 #[derive(Clone, Debug, PartialEq, Eq)]

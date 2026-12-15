@@ -124,9 +124,10 @@ type Sphincs = (
     lean_sphincs::LeanSphincsSignature,
 );
 
-/// Use distinct messages and leaves with one leanXMSS key so the results can be distinguished by their claims.
+/// Distinct claims make a mix-up in batch order observable.
 fn signatures() -> ([Xmss; 4], Sphincs) {
-    let (secret_key, public_key) = lean_xmss::key_gen(&[7; lean_xmss::SECRET_KEY_LEN]);
+    let secret_key = lean_xmss::LeanXmssExpandedSecretKey::pruned(&[7; lean_xmss::SECRET_KEY_LEN], 0..=3).unwrap();
+    let public_key = secret_key.public_key();
     let xmss = [0, 1, 2, 3].map(|leaf| {
         let message = [10 + leaf as u8; lean_xmss::MESSAGE_LEN];
         (public_key, message, lean_xmss::sign(&secret_key, &message, leaf))

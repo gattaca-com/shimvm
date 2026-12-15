@@ -2,7 +2,15 @@
 
 `shimvm` uses leanVM to combine leanXMSS signatures, leanSPHINCS signatures and earlier proofs into a single recursive proof. A batch can contain several independent nodes. Each successful node yields a proof covering its own inputs.
 
-Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`. The crate re-exports the types it uses for proof protocol version 1 from [leanVM at bindings-v0.19.2-gattaca.3](https://github.com/gattaca-com/leanVM/tree/bindings-v0.19.2-gattaca.3). That tag is leanVM's `bindings-v0.19.2` with faster CPU key generation and signing and fixes from leanVM's main branch, and gives the same keys, signatures and proofs as `bindings-v0.19.2`. The re-exported `key_gen` and `sign` of both schemes run on the prover's pool once it has started and while it is idle, and on the calling thread otherwise.
+`shimvm` re-exports the types for proof protocol version 9 from [leanVM at `bindings-v0.24.0-beta.1`](https://github.com/leanEthereum/leanVM/tree/bindings-v0.24.0-beta.1). Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`.
+
+## Generating keys and signing
+
+Both schemes run `key_gen` and `sign` on the calling thread. For leanXMSS, `key_gen` hashes all 2³² one-time keys in one pass. You cannot pause and resume it. To avoid repeating that work, save the cache with `LeanXmssExpandedSecretKey::cache_to_bytes`. To restore the key, pass the seed, an independently authenticated public key and the cache to `from_cache_bytes`.
+
+For tests and custom setups, `LeanXmssExpandedSecretKey::pruned` hashes only the leaves in the range you supply. Restricting the range changes the public key even with the same seed. Signing outside the range panics. Never sign two different messages with the same key and leaf index.
+
+For leanSPHINCS, keep count of signing requests and limit each key to `lean_sphincs::SIGNATURE_LIMIT` requests. Signing is stateless.
 
 ## Proving a batch
 
@@ -43,7 +51,13 @@ The handle's `fan_in` limits the number of children, and its `leaf_cap` counts o
 
 When proving the parent, leanVM verifies each child against its supplied claims inside the recursive proof. To check a child received from elsewhere before spending time on a merge, call `child_proof.verify(&expected_claims)` yourself.
 
-The node gets `ProveError::InvalidChild` during merge preparation if a child's signature claim lists are not strictly sorted, its proof cannot be replayed, or its shape cannot be used for recursive verification. If a child passes those checks but fails verification during proving, its parent gets `ProveError::ProvingFailed`.
+During merge preparation, the parent gets `ProveError::InvalidChild` if any of these checks fail.
+
+- Each list of signature claims must be strictly sorted.
+- The deferred value in the child proof must match the value leanVM recomputes from the proof's evaluation point.
+- leanVM must be able to replay the proof and use its shape for recursive verification.
+
+If the child passes these checks but fails verification while leanVM proves the parent, the parent gets `ProveError::ProvingFailed`.
 
 ## Configuration
 
@@ -89,9 +103,16 @@ The warm-up signatures in `shimvm/src/warm_up.bin` come from fixed test seeds. A
 
 ## Releases
 
-On `main`, update the workspace version in the root `Cargo.toml` and the exact `shimvm_api` requirement in `shimvm/Cargo.toml`. Refresh `Cargo.lock` with `cargo update -w` and commit the changes.
+Choose a version higher than every existing release tag in SemVer order. The release script recognises both stable tags and pre-release tags. For example, `v0.2.0-beta.2` precedes `v0.2.0-beta.11`, and both precede `v0.2.0`. Omit build metadata such as `+build.1`.
 
-Once your clean local `main` matches the chosen remote's `main`, run `python3 .github/scripts/release.py --push-tag --remote <remote>`. The remote defaults to `origin`. The script checks the locked dependency graph and release version before creating and pushing the `vMAJOR.MINOR.PATCH` tag. The tag is annotated and signed with your git signing key, so a release needs one configured. Check a release with `git verify-tag vMAJOR.MINOR.PATCH`.
+Pre-releases may introduce breaking API changes. CI chooses the baseline for its API check as follows.
+
+- For successive pre-releases of the same version, CI compares against the preceding pre-release.
+- For all other releases, CI compares against the latest stable release. Increase its major, minor or patch number and reset any numbers to the right to zero. If there is no stable release yet, CI skips this check.
+
+On `main`, set the workspace version in the root `Cargo.toml` and the exact `shimvm_api` requirement in `shimvm/Cargo.toml`. Run `cargo update -w` to refresh `Cargo.lock` and commit the changes.
+
+Configure a Git signing key and make sure your working tree is clean and local `main` matches the remote's `main`. Run `python3 .github/scripts/release.py --push-tag` for `origin` or add `--remote <remote>` to choose another remote. The script checks the locked dependency graph and version, then creates and pushes a signed, annotated tag. Verify the signature with `git verify-tag`, for example `git verify-tag v0.2.0-beta.1`.
 
 ## Licence
 
