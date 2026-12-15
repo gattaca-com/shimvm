@@ -89,9 +89,9 @@ The warm-up signatures in `shimvm/src/warm_up.bin` come from fixed test seeds. A
 
 ## Releases
 
-On `main`, update the workspace version in the root `Cargo.toml` and the exact `shimvm_api` requirement in `shimvm/Cargo.toml`. Refresh `Cargo.lock` with `cargo update -w` and commit the changes.
+On `main`, update the workspace version in the root `Cargo.toml` and the exact `shimvm_api` requirement in `shimvm/Cargo.toml`. Refresh `Cargo.lock` with `cargo update -w` and commit the changes. A version can carry a pre-release, such as `0.2.0-beta.1`, which sorts below its release. Every tag of the form `vMAJOR.MINOR.PATCH` or `vMAJOR.MINOR.PATCH-PRE` counts as a release. A pre-release can step to a later pre-release of the same version. Any other version must be a major, minor or patch step from the latest release without a pre-release, and the API check compares against that release. The API check allows any change in a pre-release.
 
-Once your clean local `main` matches the chosen remote's `main`, run `python3 .github/scripts/release.py --push-tag --remote <remote>`. The remote defaults to `origin`. The script checks the locked dependency graph and release version before creating and pushing the `vMAJOR.MINOR.PATCH` tag. The tag is annotated and signed with your git signing key, so a release needs one configured. Check a release with `git verify-tag vMAJOR.MINOR.PATCH`.
+Once your clean local `main` matches the chosen remote's `main`, run `python3 .github/scripts/release.py --push-tag --remote <remote>`. The remote defaults to `origin`. The script checks the locked dependency graph and release version before creating and pushing the `vMAJOR.MINOR.PATCH` or `vMAJOR.MINOR.PATCH-PRE` tag. The tag is annotated and signed with your git signing key, so a release needs one configured. Check a release with `git verify-tag` and its tag, such as `git verify-tag v0.2.0-beta.1`.
 
 ## Licence
 

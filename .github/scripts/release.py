@@ -10,34 +10,61 @@ import subprocess
 import sys
 import tomllib
 from dataclasses import dataclass
+from functools import total_ordering
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SEMVER_PATTERN = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
+NUMBER = r"(?:0|[1-9][0-9]*)"
+IDENTIFIER = rf"(?:{NUMBER}|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+SEMVER_PATTERN = re.compile(rf"({NUMBER})\.({NUMBER})\.({NUMBER})(?:-({IDENTIFIER}(?:\.{IDENTIFIER})*))?")
 
 
 class ReleaseError(Exception):
     """The release cannot proceed."""
 
 
-@dataclass(frozen=True, order=True)
+@total_ordering
+@dataclass(frozen=True)
 class Version:
+    """A semantic version with an optional pre-release, such as 0.2.0-beta.1. Build metadata is not accepted."""
+
     major: int
     minor: int
     patch: int
+    pre: tuple[str, ...] = ()
 
     @classmethod
     def parse(cls, value: str) -> "Version":
         match = SEMVER_PATTERN.fullmatch(value)
         if match is None:
             raise ReleaseError(
-                f"'{value}' is not a stable semantic version; expected MAJOR.MINOR.PATCH"
+                f"'{value}' is not a semantic version; expected MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-PRE"
             )
-        return cls(*(int(part) for part in match.groups()))
+        major, minor, patch, pre = match.groups()
+        return cls(int(major), int(minor), int(patch), tuple(pre.split(".")) if pre else ())
+
+    @property
+    def core(self) -> tuple[int, int, int]:
+        return (self.major, self.minor, self.patch)
+
+    def precedence(self) -> tuple:
+        """Order by semantic versioning's precedence rules: a pre-release sorts below its release, numeric
+        identifiers sort numerically and below alphanumeric ones, and a longer list of equal leading identifiers
+        sorts higher."""
+        if not self.pre:
+            return (self.core, (1,))
+        identifiers = tuple((0, int(part), "") if part.isdigit() else (1, 0, part) for part in self.pre)
+        return (self.core, (0, identifiers))
+
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, Version):
+            return NotImplemented
+        return self.precedence() < other.precedence()
 
     def __str__(self) -> str:
-        return f"{self.major}.{self.minor}.{self.patch}"
+        core = f"{self.major}.{self.minor}.{self.patch}"
+        return f"{core}-{'.'.join(self.pre)}" if self.pre else core
 
 
 def run(*command: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -128,7 +155,9 @@ def validate_workspace(version: Version) -> None:
 
 
 def classify_bump(previous: Version, current: Version) -> str:
-    if current <= previous:
+    """Classify the step from the stable release `previous` to `current` by their core versions, which must take a
+    canonical major, minor or patch step. A pre-release of `current` does not change the step."""
+    if current.core <= previous.core:
         raise ReleaseError(f"version {current} must be greater than released version {previous}")
     if current.major > previous.major and current.minor == 0 and current.patch == 0:
         return "major"
@@ -211,15 +240,20 @@ def plan_release() -> dict[str, str]:
             "release_type": "major",
         }
 
-    bump = classify_bump(latest_version, current)
-    return {
-        "should_release": "true",
-        "version": str(current),
-        "tag": current_tag,
-        "previous_tag": latest_tag,
-        "bump": bump,
-        "release_type": compatibility_release_type(latest_version, current, bump),
-    }
+    if current <= latest_version:
+        raise ReleaseError(f"version {current} must be greater than released version {latest_version}")
+    plan = {"should_release": "true", "version": str(current), "tag": current_tag}
+    # A pre-release promises no compatibility, so the API check allows any change to or from one. A stable release
+    # is checked against the latest stable release, whatever pre-releases came between.
+    if current.pre and latest_version.pre and current.core == latest_version.core:
+        return plan | {"previous_tag": latest_tag, "bump": "prerelease", "release_type": "major"}
+    stable = [(version, tag) for version, tag in tags if not version.pre]
+    if not stable:
+        return plan | {"previous_tag": "", "bump": "initial", "release_type": "major"}
+    stable_version, stable_tag = stable[-1]
+    bump = classify_bump(stable_version, current)
+    release_type = "major" if current.pre else compatibility_release_type(stable_version, current, bump)
+    return plan | {"previous_tag": stable_tag, "bump": bump, "release_type": release_type}
 
 
 def prepare_local_tag(remote: str = "origin") -> dict[str, str]:
