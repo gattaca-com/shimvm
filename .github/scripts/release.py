@@ -27,8 +27,6 @@ class ReleaseError(Exception):
 @total_ordering
 @dataclass(frozen=True)
 class Version:
-    """A semantic version with an optional pre-release, such as 0.2.0-beta.1. Build metadata is not accepted."""
-
     major: int
     minor: int
     patch: int
@@ -39,7 +37,7 @@ class Version:
         match = SEMVER_PATTERN.fullmatch(value)
         if match is None:
             raise ReleaseError(
-                f"'{value}' is not a semantic version; expected MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-PRE"
+                f"Unsupported version '{value}'. Use MAJOR.MINOR.PATCH or MAJOR.MINOR.PATCH-PRE without build metadata."
             )
         major, minor, patch, pre = match.groups()
         return cls(int(major), int(minor), int(patch), tuple(pre.split(".")) if pre else ())
@@ -49,9 +47,7 @@ class Version:
         return (self.major, self.minor, self.patch)
 
     def precedence(self) -> tuple:
-        """Order by semantic versioning's precedence rules: a pre-release sorts below its release, numeric
-        identifiers sort numerically and below alphanumeric ones, and a longer list of equal leading identifiers
-        sorts higher."""
+        """SemVer §11 puts beta before beta.2 and beta.2 before beta.11."""
         if not self.pre:
             return (self.core, (1,))
         identifiers = tuple((0, int(part), "") if part.isdigit() else (1, 0, part) for part in self.pre)
@@ -155,8 +151,6 @@ def validate_workspace(version: Version) -> None:
 
 
 def classify_bump(previous: Version, current: Version) -> str:
-    """Classify the step from the stable release `previous` to `current` by their core versions, which must take a
-    canonical major, minor or patch step. A pre-release of `current` does not change the step."""
     if current.core <= previous.core:
         raise ReleaseError(f"version {current} must be greater than released version {previous}")
     if current.major > previous.major and current.minor == 0 and current.patch == 0:
@@ -243,8 +237,7 @@ def plan_release() -> dict[str, str]:
     if current <= latest_version:
         raise ReleaseError(f"version {current} must be greater than released version {latest_version}")
     plan = {"should_release": "true", "version": str(current), "tag": current_tag}
-    # A pre-release promises no compatibility, so the API check allows any change to or from one. A stable release
-    # is checked against the latest stable release, whatever pre-releases came between.
+    # Comparing a stable release with a beta could hide a breaking change since the last stable release.
     if current.pre and latest_version.pre and current.core == latest_version.core:
         return plan | {"previous_tag": latest_tag, "bump": "prerelease", "release_type": "major"}
     stable = [(version, tag) for version, tag in tags if not version.pre]

@@ -61,15 +61,12 @@ pub(crate) mod fixture {
     use super::{lean_sphincs, lean_xmss};
 
     const LEAN_XMSS_SEED: lean_xmss::SecretKey = *b"shimvm warm-up leanXMSS key seed";
-    /// The key covers only the leaves it signs, so building it hashes two one-time keys rather than the whole tree.
-    /// The range also fixes the public key.
+    /// Changing the range changes the public key even if the seed stays the same.
     const LEAN_XMSS_LEAVES: std::ops::RangeInclusive<lean_xmss::LeafIndex> = 0..=1;
     const LEAN_XMSS_MESSAGES: [lean_xmss::Message; 2] = [[1; lean_xmss::MESSAGE_LEN], [2; lean_xmss::MESSAGE_LEN]];
     const LEAN_SPHINCS_SEED: lean_sphincs::SecretKey = *b"shimvm warm-up leanSPHINCS seed!";
     const LEAN_SPHINCS_MESSAGE: lean_sphincs::Message = [3; lean_sphincs::MESSAGE_LEN];
 
-    /// Both signature schemes are deterministic, so the same seeds, leaf range and messages reproduce the embedded
-    /// bytes.
     pub(crate) fn regenerate() -> Vec<u8> {
         let mut out = Vec::new();
         let secret_key = lean_xmss::LeanXmssExpandedSecretKey::pruned(&LEAN_XMSS_SEED, LEAN_XMSS_LEAVES).unwrap();

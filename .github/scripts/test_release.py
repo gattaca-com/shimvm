@@ -20,7 +20,7 @@ SPEC.loader.exec_module(release)
 
 class VersionTests(unittest.TestCase):
     def test_accepts_semver_and_prints_it_back(self) -> None:
-        # Cargo metadata and the tag name are compared with the printed version.
+        # The printed version must match Cargo metadata and the version in the Git tag.
         for value in ("12.34.56", "0.2.0-beta.1", "1.0.0-rc.1", "1.0.0-x-y.0.7a", "1.0.0-0.3.7"):
             with self.subTest(value=value):
                 self.assertEqual(str(release.Version.parse(value)), value)
@@ -42,7 +42,6 @@ class VersionTests(unittest.TestCase):
                 release.Version.parse(value)
 
     def test_orders_by_semver_precedence(self) -> None:
-        # The example from semantic versioning 2.0.0, section 11, with a numeric pair that sorts differently as text.
         ordered = [
             "0.9.9",
             "1.0.0-alpha",
@@ -285,7 +284,6 @@ class GitReleaseTests(unittest.TestCase):
 
     @staticmethod
     def plan(current: str, *tags: str) -> dict[str, str]:
-        """Plan `current` against the given release tags, which must already be ancestors of HEAD."""
         versions = sorted((release.Version.parse(tag.removeprefix("v")), tag) for tag in tags)
         with (
             mock.patch.object(release, "workspace_version", return_value=release.Version.parse(current)),
