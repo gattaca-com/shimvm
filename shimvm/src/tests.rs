@@ -8,10 +8,7 @@ fn empty_config_is_the_default() {
     assert_eq!(config.allowed_rates, [1, 2]);
     assert_eq!(config.leaf_cap, None);
     assert_eq!(config.fan_in, MAX_RECURSIONS);
-    assert!(
-        config.low_memory,
-        "an omitted low_memory keeps the 1 GiB codeword limit"
-    );
+    assert!(!config.low_memory, "low_memory defaults to false when omitted");
     let default = Config::default();
     assert_eq!(
         (
@@ -27,11 +24,11 @@ fn empty_config_is_the_default() {
 #[test]
 fn full_config_is_read() {
     let config: Config =
-        toml::from_str("allowed_rates = [2, 3]\nleaf_cap = 700\nfan_in = 8\nlow_memory = false\n").unwrap();
+        toml::from_str("allowed_rates = [2, 3]\nleaf_cap = 700\nfan_in = 8\nlow_memory = true\n").unwrap();
     assert_eq!(config.allowed_rates, [2, 3]);
     assert_eq!(config.leaf_cap, Some(700));
     assert_eq!(config.fan_in, 8);
-    assert!(!config.low_memory);
+    assert!(config.low_memory);
 }
 
 #[test]

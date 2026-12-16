@@ -68,7 +68,7 @@ Deserialize `Config` from a table such as `[prover]` in TOML, or use `Config::de
 | `allowed_rates` | `[1, 2]` | Lowest and highest permitted `log_inv_rate`, inclusive. Both must be within `1..=4`. |
 | `leaf_cap` | No cap | Maximum number of raw leanXMSS and leanSPHINCS signatures combined per node. |
 | `fan_in` | `MAX_RECURSIONS` (16) | Maximum number of child proofs per node. |
-| `low_memory` | `true` | Keep a proof's first codeword only up to 1 GiB and rebuild the rows of a larger one when read. `false` keeps it up to 4 GiB: faster for large proofs, with a higher peak. leanVM ignores it on Apple silicon. |
+| `low_memory` | `false` | Set to `true` to lower the threshold for retaining a proof's first codeword from 4 GiB to 1 GiB. Recomputing rows instead of retaining them can reduce peak memory use at the cost of slower proving. leanVM ignores this setting on macOS with Apple silicon. |
 
 ## Startup and CPU affinity
 
