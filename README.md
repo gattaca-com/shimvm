@@ -2,7 +2,7 @@
 
 `shimvm` uses leanVM to combine leanXMSS signatures, leanSPHINCS signatures and earlier proofs into a single recursive proof. A batch can contain several independent nodes. Each successful node yields a proof covering its own inputs.
 
-`shimvm` re-exports the types for proof protocol version 9 from [leanVM at `bindings-v0.24.0-beta.1`](https://github.com/leanEthereum/leanVM/tree/bindings-v0.24.0-beta.1). Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`.
+`shimvm` re-exports the types for proof protocol version 9 from [leanVM at `bindings-v0.24.0`](https://github.com/leanEthereum/leanVM/tree/bindings-v0.24.0). Import types such as `shimvm::AggregateProof` and `shimvm::lean_xmss::LeanXmssPublicKey` directly from `shimvm`.
 
 ## Generating keys and signing
 
