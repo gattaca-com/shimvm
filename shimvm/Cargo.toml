@@ -8,9 +8,9 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-shimvm_api = { path = "../api", version = "=0.2.0-beta.1" }
-lean_vm = { git = "https://github.com/leanEthereum/leanVM", tag = "bindings-v0.24.0-beta.1", features = ["experimental_prover"] }
-experimental_dispatch = { git = "https://github.com/leanEthereum/leanVM", tag = "bindings-v0.24.0-beta.1" }
+shimvm_api = { path = "../api", version = "=0.2.0" }
+lean_vm = { git = "https://github.com/leanEthereum/leanVM", tag = "bindings-v0.24.0", features = ["experimental_prover"] }
+experimental_dispatch = { git = "https://github.com/leanEthereum/leanVM", tag = "bindings-v0.24.0" }
 serde = { version = "1", features = ["derive"] }
 tracing = "0.1"
 

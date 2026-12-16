@@ -44,8 +44,8 @@ mod warm_up;
 
 const _: () = assert!(shimvm_api::PROTOCOL_VERSION == lean_vm::PROTOCOL_VERSION);
 
-/// Short commit ID of leanVM's `bindings-v0.24.0-beta.1` tag.
-const LEANVM: &str = "bf2fbc096";
+/// Short commit ID of leanVM's `bindings-v0.24.0` tag.
+const LEANVM: &str = "8b49ee6b7";
 
 /// Use `Config::default()` or deserialize the prover settings from a table. Omitted fields take their defaults, and
 /// unknown fields cause a deserialization error.
@@ -54,8 +54,9 @@ const LEANVM: &str = "bf2fbc096";
 ///   [`MAX_LOG_INV_RATE`]. The default is `[1, 2]`.
 /// - `leaf_cap` limits the total number of raw signatures per node. By default there is no cap.
 /// - `fan_in` limits the number of child proofs per node. It defaults to [`MAX_RECURSIONS`].
-/// - `low_memory` keeps a proof's first codeword only up to 1 GiB, rebuilding the rows of a larger one when read.
-///   `false` keeps it up to 4 GiB, which proves large nodes faster with a higher peak. The default is `true`.
+/// - `low_memory` defaults to `false`. Set it to `true` to lower the threshold for retaining a proof's first
+///   codeword from 4 GiB to 1 GiB. Recomputing rows instead of retaining them can reduce peak memory use at the
+///   cost of slower proving. leanVM ignores this setting on macOS with Apple silicon.
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields, default)]
 pub struct Config {
@@ -71,7 +72,7 @@ impl Default for Config {
             allowed_rates: [1, 2],
             leaf_cap: None,
             fan_in: MAX_RECURSIONS,
-            low_memory: true,
+            low_memory: false,
         }
     }
 }
